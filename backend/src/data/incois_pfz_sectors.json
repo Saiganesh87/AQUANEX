@@ -1,0 +1,171 @@
+{
+  "version": "2026-12-08",
+  "source": "INCOIS PFZ advisory sectors (representative shelf positions per landing centre; verify against INCOIS WebGIS before operational use)",
+  "sectors": [
+    {
+      "sector": "NORTH ANDHRA PRADESH",
+      "landingCentre": { "name": "Visakhapatnam", "lat": 17.6868, "lon": 83.2185 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-NAP-01", "lat": 17.62, "lon": 83.38, "depthM": 45, "bearingFromShore": "SE of Visakhapatnam fishing harbour" },
+        { "id": "PFZ-NAP-02", "lat": 17.78, "lon": 83.42, "depthM": 85, "bearingFromShore": "ESE of Visakhapatnam fishing harbour" },
+        { "id": "PFZ-NAP-03", "lat": 17.95, "lon": 83.5, "depthM": 140, "bearingFromShore": "ENE of Visakhapatnam fishing harbour" }
+      ],
+      "sstCelsius": 28.6,
+      "chlorophyll": 1.1,
+      "source": "INCOIS PFZ advisory, North Andhra Pradesh sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    },
+    {
+      "sector": "GODAVARI (KAKINADA)",
+      "landingCentre": { "name": "Kakinada", "lat": 16.933, "lon": 82.25 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-GDV-01", "lat": 16.85, "lon": 82.42, "depthM": 50, "bearingFromShore": "SE of Kakinada fishing harbour" },
+        { "id": "PFZ-GDV-02", "lat": 16.98, "lon": 82.48, "depthM": 90, "bearingFromShore": "ESE of Kakinada fishing harbour" },
+        { "id": "PFZ-GDV-03", "lat": 17.12, "lon": 82.55, "depthM": 150, "bearingFromShore": "ENE of Kakinada fishing harbour" }
+      ],
+      "sstCelsius": 28.9,
+      "chlorophyll": 1.3,
+      "source": "INCOIS PFZ advisory, Godavari (Kakinada) sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    },
+    {
+      "sector": "NORTH TAMIL NADU (CHENNAI)",
+      "landingCentre": { "name": "Chennai", "lat": 13.0827, "lon": 80.2707 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-NTN-01", "lat": 13.0, "lon": 80.45, "depthM": 55, "bearingFromShore": "SE of Chennai fishing harbour" },
+        { "id": "PFZ-NTN-02", "lat": 13.15, "lon": 80.5, "depthM": 95, "bearingFromShore": "ESE of Chennai fishing harbour" },
+        { "id": "PFZ-NTN-03", "lat": 13.3, "lon": 80.58, "depthM": 160, "bearingFromShore": "ENE of Chennai fishing harbour" }
+      ],
+      "sstCelsius": 29.1,
+      "chlorophyll": 0.9,
+      "source": "INCOIS PFZ advisory, North Tamil Nadu (Chennai) sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    },
+    {
+      "sector": "KERALA (KOCHI)",
+      "landingCentre": { "name": "Kochi", "lat": 9.9312, "lon": 76.2673 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-KER-01", "lat": 9.85, "lon": 76.05, "depthM": 60, "bearingFromShore": "SW of Kochi fishing harbour" },
+        { "id": "PFZ-KER-02", "lat": 9.98, "lon": 75.98, "depthM": 100, "bearingFromShore": "WSW of Kochi fishing harbour" },
+        { "id": "PFZ-KER-03", "lat": 10.12, "lon": 75.9, "depthM": 170, "bearingFromShore": "WNW of Kochi fishing harbour" }
+      ],
+      "sstCelsius": 28.2,
+      "chlorophyll": 1.5,
+      "source": "INCOIS PFZ advisory, Kerala (Kochi) sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    },
+    {
+      "sector": "PALK BAY (RAMESWARAM)",
+      "landingCentre": { "name": "Rameswaram", "lat": 9.2876, "lon": 79.3129 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-PB-01", "lat": 9.35, "lon": 79.55, "depthM": 25, "bearingFromShore": "E of Rameswaram fishing harbour (Palk Bay)" },
+        { "id": "PFZ-PB-02", "lat": 9.5, "lon": 79.7, "depthM": 45, "bearingFromShore": "ENE of Rameswaram fishing harbour (Palk Bay)" },
+        { "id": "PFZ-PB-03", "lat": 9.15, "lon": 79.65, "depthM": 60, "bearingFromShore": "ESE of Rameswaram fishing harbour (Gulf of Mannar side)" }
+      ],
+      "sstCelsius": 29.0,
+      "chlorophyll": 1.0,
+      "source": "INCOIS PFZ advisory, Palk Bay (Rameswaram) sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    },
+    {
+      "sector": "ODISHA (PARADIP)",
+      "landingCentre": { "name": "Paradip", "lat": 20.2659, "lon": 86.6408 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-OD-01", "lat": 20.15, "lon": 86.85, "depthM": 38, "bearingFromShore": "SE of Paradip fishing harbour" },
+        { "id": "PFZ-OD-02", "lat": 20.32, "lon": 86.98, "depthM": 72, "bearingFromShore": "E of Paradip fishing harbour" },
+        { "id": "PFZ-OD-03", "lat": 20.48, "lon": 87.12, "depthM": 120, "bearingFromShore": "ENE of Paradip fishing harbour" }
+      ],
+      "sstCelsius": 28.4,
+      "chlorophyll": 1.4,
+      "source": "INCOIS PFZ advisory, Odisha (Paradip) sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    },
+    {
+      "sector": "WEST BENGAL (DIGHA)",
+      "landingCentre": { "name": "Digha", "lat": 21.635, "lon": 87.562 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-WB-01", "lat": 21.42, "lon": 87.75, "depthM": 30, "bearingFromShore": "SE of Digha Mohana" },
+        { "id": "PFZ-WB-02", "lat": 21.28, "lon": 87.92, "depthM": 55, "bearingFromShore": "SSE of Digha Mohana" },
+        { "id": "PFZ-WB-03", "lat": 21.15, "lon": 88.10, "depthM": 85, "bearingFromShore": "SE offshore Sandheads shelf" }
+      ],
+      "sstCelsius": 28.3,
+      "chlorophyll": 1.6,
+      "source": "INCOIS PFZ advisory, West Bengal (Digha) sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    },
+    {
+      "sector": "KARNATAKA (MANGALORE)",
+      "landingCentre": { "name": "Mangalore", "lat": 12.9141, "lon": 74.856 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-KA-01", "lat": 12.82, "lon": 74.62, "depthM": 48, "bearingFromShore": "SW of Mangalore Bunder" },
+        { "id": "PFZ-KA-02", "lat": 12.96, "lon": 74.52, "depthM": 88, "bearingFromShore": "W of Mangalore Bunder" },
+        { "id": "PFZ-KA-03", "lat": 13.12, "lon": 74.40, "depthM": 135, "bearingFromShore": "WNW of Mangalore Bunder" }
+      ],
+      "sstCelsius": 27.9,
+      "chlorophyll": 1.7,
+      "source": "INCOIS PFZ advisory, Karnataka (Mangalore) sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    },
+    {
+      "sector": "MAHARASHTRA (MUMBAI)",
+      "landingCentre": { "name": "Mumbai", "lat": 18.922, "lon": 72.8347 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-MH-01", "lat": 18.85, "lon": 72.52, "depthM": 40, "bearingFromShore": "W of Sassoon Dock Mumbai" },
+        { "id": "PFZ-MH-02", "lat": 18.98, "lon": 72.38, "depthM": 68, "bearingFromShore": "WNW of Mumbai" },
+        { "id": "PFZ-MH-03", "lat": 19.15, "lon": 72.22, "depthM": 95, "bearingFromShore": "NW of Mumbai shelf" }
+      ],
+      "sstCelsius": 28.1,
+      "chlorophyll": 1.2,
+      "source": "INCOIS PFZ advisory, Maharashtra (Mumbai) sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    },
+    {
+      "sector": "GUJARAT (VERAVAL)",
+      "landingCentre": { "name": "Veraval", "lat": 20.9077, "lon": 70.3679 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-GJ-01", "lat": 20.72, "lon": 70.18, "depthM": 42, "bearingFromShore": "SW of Veraval harbour" },
+        { "id": "PFZ-GJ-02", "lat": 20.84, "lon": 69.98, "depthM": 65, "bearingFromShore": "WSW of Veraval harbour" },
+        { "id": "PFZ-GJ-03", "lat": 21.02, "lon": 69.80, "depthM": 90, "bearingFromShore": "W of Veraval shelf" }
+      ],
+      "sstCelsius": 27.6,
+      "chlorophyll": 1.5,
+      "source": "INCOIS PFZ advisory, Gujarat (Veraval) sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    },
+    {
+      "sector": "ANDAMAN & NICOBAR (PORT BLAIR)",
+      "landingCentre": { "name": "Port Blair", "lat": 11.6565, "lon": 92.7285 },
+      "advisoryDate": "2026-09-07",
+      "validUpto": "2026-09-08",
+      "zones": [
+        { "id": "PFZ-AN-01", "lat": 11.58, "lon": 92.95, "depthM": 110, "bearingFromShore": "E of Port Blair" },
+        { "id": "PFZ-AN-02", "lat": 11.75, "lon": 93.08, "depthM": 180, "bearingFromShore": "ENE of Port Blair" },
+        { "id": "PFZ-AN-03", "lat": 11.42, "lon": 92.48, "depthM": 130, "bearingFromShore": "SW of South Andaman" }
+      ],
+      "sstCelsius": 28.8,
+      "chlorophyll": 0.7,
+      "source": "INCOIS PFZ advisory, Andaman & Nicobar (Port Blair) sector, forecast 2026-09-07 (pre-fetched cache)",
+      "fetchedAt": "2026-09-07T11:25:33.000Z"
+    }
+  ]
+}

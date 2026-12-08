@@ -1,0 +1,49 @@
+{
+  "documents": [
+    {
+      "id": "IMD-PORT-SIGNALS-2026",
+      "title": "IMD Coastal Port Warning Signals & Fisherman Advisories",
+      "docType": "official_advisory",
+      "source": "India Meteorological Department (IMD), Ministry of Earth Sciences",
+      "publishedAt": "2026-08-01",
+      "version": "2.1",
+      "content": "IMD issues 11 standard port warning signals along the Indian coast. Distant Cautionary Signal I (DC-I) and Distant Warning II (DW-II) indicate depressions or cyclones far out at sea. Local Cautionary Signal III (LC-III) warns of squally weather threatening the port (winds 40-50 km/h). Local Warning IV (LW-IV) means the port is threatened by a storm. Danger Signals V, VI, VII indicate cyclonic storms likely to strike or pass near the port. Great Danger Signals VIII, IX, X warn of severe cyclones with extreme winds and storm surge. Signal XI means communication with the warning office has failed. Fishermen are advised not to venture into the sea whenever Signal III or higher or a High Wave Alert / Cyclone Warning is issued by IMD/INCOIS."
+    },
+    {
+      "id": "INCOIS-PFZ-GUIDE-2025",
+      "title": "INCOIS Potential Fishing Zone (PFZ) Advisory Methodology & Operational Limits",
+      "docType": "official_advisory",
+      "source": "Indian National Centre for Ocean Information Services (INCOIS)",
+      "publishedAt": "2025-11-15",
+      "version": "3.0",
+      "content": "Potential Fishing Zone (PFZ) advisories combine satellite-derived Sea Surface Temperature (SST) gradients and Chlorophyll-a concentration fronts (from NOAA AVHRR, MODIS, and OceanSat) to locate oceanic upwelling, eddies, and thermal boundaries where pelagic species often aggregate. PFZ advisories indicate latitude, longitude, distance, bearing from major landing centres, and water depth. Important scientific limitation: high chlorophyll alone does NOT guarantee fish catch, because fish distribution also depends on dissolved oxygen, thermocline depth, currents, lunar tide cycle, and vessel gear. PFZ advisories are suspended during the statutory 61-day seasonal fishing ban and during active cyclone warnings or rough sea states."
+    },
+    {
+      "id": "MFRA-SEASONAL-BAN-2026",
+      "title": "Government of India Seasonal Fishing Ban & Marine Fishing Regulation Guidelines",
+      "docType": "regulation",
+      "source": "Department of Fisheries, Ministry of Fisheries, Animal Husbandry & Dairying",
+      "publishedAt": "2026-04-01",
+      "version": "2026.1",
+      "content": "Under the uniform seasonal fishing ban in the Indian Exclusive Economic Zone (EEZ) and State Marine Fishing Regulation Acts (MFRA), mechanized fishing vessels are prohibited from fishing for 61 days during peak spawning seasons: April 15 to June 14 along the East Coast (Tamil Nadu, Puducherry, Andhra Pradesh, Odisha, West Bengal), and June 1 to July 31 along the West Coast (Kerala, Karnataka, Goa, Maharashtra, Gujarat). Traditional non-motorized crafts are generally exempted subject to state rules. Fishing inside core Marine Protected Areas such as Gahirmatha Marine Sanctuary (Olive Ridley nesting buffer), Wandoor Marine National Park, and core zones of Gulf of Mannar is restricted or prohibited. Crossing the International Maritime Boundary Line (IMBL) carries severe legal and safety consequences."
+    },
+    {
+      "id": "WMO-SEASTATE-VESSEL-LIMITS",
+      "title": "WMO Douglas Sea Scale, Beaufort Force & Small-Craft Operating Criteria",
+      "docType": "scientific_paper",
+      "source": "World Meteorological Organization (WMO No. 306 / Marine Meteorology)",
+      "publishedAt": "2024-06-10",
+      "version": "1.4",
+      "content": "The WMO Douglas Sea Scale classifies sea states by significant wave height: Slight (0.5-1.25 m, Sea State 3), Moderate (1.25-2.5 m, Sea State 4), Rough (2.5-4.0 m, Sea State 5), Very Rough (4.0-6.0 m, Sea State 6). Short-period steep waves (high wave-height to wave-period ratio) pose elevated capsizing hazards for open small craft even when wave height is moderate. Wind speeds on the Beaufort scale reach Force 5 (29-38 km/h, fresh breeze with moderate waves and whitecaps) and Force 6 (39-49 km/h, strong breeze, large waves forming). Squalls during coastal thunderstorms can double local wind speeds abruptly."
+    },
+    {
+      "id": "RAINFALL-MONSOON-SAFETY",
+      "title": "IMD Heavy Rainfall Criteria & Monsoon Marine Operations",
+      "docType": "bulletin",
+      "source": "India Meteorological Department (IMD) Operational Forecasting Manual",
+      "publishedAt": "2026-06-01",
+      "version": "1.2",
+      "content": "IMD defines Heavy Rainfall as 64.5 to 115.5 mm in 24 hours, Very Heavy Rainfall as 115.6 to 204.4 mm, and Extremely Heavy Rainfall as >=204.5 mm. During Southwest Monsoon (June-September) and Northeast Monsoon / Bay of Bengal cyclonic season (October-December), heavy precipitation rapidly degrades optical visibility at sea, increases deck flooding risk on open boats, and often accompanies convective wind gusts and lightning. Forecast rainfall from NWP models (Open-Meteo/ECMWF) must always be distinguished from observed/reanalysis rainfall (IMD gauges, NASA GPM, Copernicus ERA5)."
+    }
+  ]
+}

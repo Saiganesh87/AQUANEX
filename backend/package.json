@@ -1,0 +1,33 @@
+{
+  "name": "aquanex-backend",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "test": "tsx src/orchestrator/test.ts",
+    "test:agents": "tsx src/agents/test.ts",
+    "test:synthesis": "tsx src/synthesis/test.ts",
+    "test:integration": "tsx src/synthesis/integration-check.ts",
+    "test:aquanex": "tsx --test src/tests/aquanex.test.ts",
+    "test:all": "tsx src/agents/test.ts && tsx src/synthesis/test.ts && tsx --test src/tests/aquanex.test.ts",
+    "preflight": "tsx src/agents/preflight.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@langchain/core": "^0.3.40",
+    "@langchain/langgraph": "^0.2.53",
+    "dotenv": "^17.4.2",
+    "hono": "^4.6.14",
+    "ioredis": "^6.1.1",
+    "pg": "^8.23.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.1",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

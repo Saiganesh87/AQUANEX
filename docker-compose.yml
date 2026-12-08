@@ -1,0 +1,89 @@
+services:
+  postgres:
+    build:
+      context: ./db
+      dockerfile: Dockerfile
+    container_name: aquanex-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aquanex}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aquanex_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-aquanex}
+    ports:
+      - "5432:5432"
+    volumes:
+      - aquanex_pgdata:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aquanex}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: aquanex-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: aquanex-ml
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aquanex-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      PORT: "3000"
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aquanex}:${POSTGRES_PASSWORD:-aquanex_dev_pass}@postgres:5432/${POSTGRES_DB:-aquanex}
+      REDIS_URL: redis://redis:6379
+      ML_SERVICE_URL: http://ml-service:8001
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      COPERNICUS_MARINE_USER: ${COPERNICUS_MARINE_USER:-}
+      COPERNICUS_MARINE_PASS: ${COPERNICUS_MARINE_PASS:-}
+      NASA_EARTHDATA_TOKEN: ${NASA_EARTHDATA_TOKEN:-}
+      IMD_BULLETIN_RSS_URL: ${IMD_BULLETIN_RSS_URL:-}
+      AQUANEX_REQUIRE_AUTH: ${AQUANEX_REQUIRE_AUTH:-false}
+      AQUANEX_API_KEY: ${AQUANEX_API_KEY:-}
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: ${VITE_API_BASE:-}
+    container_name: aquanex-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  aquanex_pgdata:

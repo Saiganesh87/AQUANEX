@@ -1,0 +1,30 @@
+{
+  "source": "Indian Coastal Ports, Fishing Harbours & Landing Centres Directory (representative coordinates for decision-support proximity checks)",
+  "harbours": [
+    { "id": "HBR-VIZAG", "name": "Visakhapatnam Fishing Harbour", "state": "Andhra Pradesh", "coast": "East Coast", "lat": 17.6942, "lon": 83.2981, "type": "fishing_harbour" },
+    { "id": "HBR-KAKINADA", "name": "Kakinada Fishing Harbour", "state": "Andhra Pradesh", "coast": "East Coast", "lat": 16.9604, "lon": 82.2665, "type": "fishing_harbour" },
+    { "id": "HBR-MACHILIPATNAM", "name": "Machilipatnam (Gilakaladindi)", "state": "Andhra Pradesh", "coast": "East Coast", "lat": 16.1536, "lon": 81.1869, "type": "fishing_harbour" },
+    { "id": "HBR-NIZAMPATNAM", "name": "Nizampatnam Fishing Harbour", "state": "Andhra Pradesh", "coast": "East Coast", "lat": 15.9022, "lon": 80.6745, "type": "fishing_harbour" },
+    { "id": "HBR-KRISHNAPATNAM", "name": "Krishnapatnam Port", "state": "Andhra Pradesh", "coast": "East Coast", "lat": 14.2530, "lon": 80.1235, "type": "major_port" },
+    { "id": "HBR-CHENNAI", "name": "Chennai Kasimedu Fishing Harbour", "state": "Tamil Nadu", "coast": "East Coast", "lat": 13.1235, "lon": 80.2965, "type": "fishing_harbour" },
+    { "id": "HBR-PUDUCHERRY", "name": "Thengaithittu Fishing Harbour", "state": "Puducherry", "coast": "East Coast", "lat": 11.9082, "lon": 79.8260, "type": "fishing_harbour" },
+    { "id": "HBR-NAGAPATTINAM", "name": "Nagapattinam Fishing Harbour", "state": "Tamil Nadu", "coast": "East Coast", "lat": 10.7615, "lon": 79.8520, "type": "fishing_harbour" },
+    { "id": "HBR-RAMESWARAM", "name": "Rameswaram / Pamban Landing Centre", "state": "Tamil Nadu", "coast": "East Coast", "lat": 9.2810, "lon": 79.3175, "type": "landing_centre" },
+    { "id": "HBR-TUTICORIN", "name": "Thoothukudi (Tuticorin) Fishing Harbour", "state": "Tamil Nadu", "coast": "East Coast", "lat": 8.7860, "lon": 78.1585, "type": "fishing_harbour" },
+    { "id": "HBR-PARADIP", "name": "Paradip Fishing Harbour", "state": "Odisha", "coast": "East Coast", "lat": 20.2895, "lon": 86.6742, "type": "fishing_harbour" },
+    { "id": "HBR-DHAMRA", "name": "Dhamra Landing Centre", "state": "Odisha", "coast": "East Coast", "lat": 20.7932, "lon": 86.8970, "type": "landing_centre" },
+    { "id": "HBR-DIGHA", "name": "Digha Mohana (Shankarpur)", "state": "West Bengal", "coast": "East Coast", "lat": 21.6350, "lon": 87.5620, "type": "fishing_harbour" },
+    { "id": "HBR-KOCHI", "name": "Kochi (Thoppumpady) Fishing Harbour", "state": "Kerala", "coast": "West Coast", "lat": 9.9410, "lon": 76.2625, "type": "fishing_harbour" },
+    { "id": "HBR-VIZHINJAM", "name": "Vizhinjam Fishing Harbour", "state": "Kerala", "coast": "West Coast", "lat": 8.3785, "lon": 76.9920, "type": "fishing_harbour" },
+    { "id": "HBR-BEYPORE", "name": "Beypore Fishing Harbour", "state": "Kerala", "coast": "West Coast", "lat": 11.1645, "lon": 75.8035, "type": "fishing_harbour" },
+    { "id": "HBR-MANGALORE", "name": "Mangalore (Bunder) Fishing Harbour", "state": "Karnataka", "coast": "West Coast", "lat": 12.8535, "lon": 74.8325, "type": "fishing_harbour" },
+    { "id": "HBR-KARWAR", "name": "Karwar Fishing Harbour", "state": "Karnataka", "coast": "West Coast", "lat": 14.8035, "lon": 74.1225, "type": "fishing_harbour" },
+    { "id": "HBR-GOA", "name": "Malim / Panaji Fishing Jetty", "state": "Goa", "coast": "West Coast", "lat": 15.5015, "lon": 73.8355, "type": "fishing_harbour" },
+    { "id": "HBR-MUMBAI", "name": "Sassoon Dock Fishing Harbour", "state": "Maharashtra", "coast": "West Coast", "lat": 18.9125, "lon": 72.8260, "type": "fishing_harbour" },
+    { "id": "HBR-RATNAGIRI", "name": "Mirkarwada Fishing Harbour", "state": "Maharashtra", "coast": "West Coast", "lat": 16.9970, "lon": 73.2790, "type": "fishing_harbour" },
+    { "id": "HBR-VERAVAL", "name": "Veraval Fishing Harbour", "state": "Gujarat", "coast": "West Coast", "lat": 20.8985, "lon": 70.3765, "type": "fishing_harbour" },
+    { "id": "HBR-PORBANDAR", "name": "Porbandar Fishing Harbour", "state": "Gujarat", "coast": "West Coast", "lat": 21.6375, "lon": 69.5990, "type": "fishing_harbour" },
+    { "id": "HBR-PORTBLAIR", "name": "Junglighat (Port Blair) Harbour", "state": "Andaman & Nicobar", "coast": "Islands", "lat": 11.6565, "lon": 92.7285, "type": "fishing_harbour" },
+    { "id": "HBR-KAVARATTI", "name": "Kavaratti Landing Jetty", "state": "Lakshadweep", "coast": "Islands", "lat": 10.5669, "lon": 72.6417, "type": "landing_centre" }
+  ]
+}

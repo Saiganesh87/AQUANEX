@@ -1,0 +1,121 @@
+{
+  "version": "2026-12-08",
+  "source": "Representative operational boundaries for AQUANEX — IMBL corridors + Indian MPA polygons (approximate decision-support only, verify against official hydrographic charts before operational use)",
+  "imblSegments": [
+    {
+      "id": "IMBL-PALK-BAY",
+      "name": "International Maritime Boundary Line (IMBL) — Palk Bay / Sri Lanka",
+      "points": [
+        { "lat": 10.5, "lon": 79.5 },
+        { "lat": 10.0, "lon": 79.85 },
+        { "lat": 9.5, "lon": 79.5 },
+        { "lat": 9.0, "lon": 79.3 }
+      ],
+      "dangerWithinKm": 15
+    },
+    {
+      "id": "IMBL-EAST-OFFSHORE",
+      "name": "International Maritime Boundary Line (IMBL) — Bay of Bengal offshore",
+      "points": [
+        { "lat": 15.0, "lon": 86.5 },
+        { "lat": 12.0, "lon": 84.5 },
+        { "lat": 9.5, "lon": 82.0 }
+      ],
+      "dangerWithinKm": 20
+    },
+    {
+      "id": "IMBL-WEST-SIR-CREEK",
+      "name": "International Maritime Boundary Line (IMBL) — Northern Arabian Sea / Gujarat",
+      "points": [
+        { "lat": 23.6, "lon": 68.1 },
+        { "lat": 22.8, "lon": 67.3 },
+        { "lat": 21.5, "lon": 66.2 }
+      ],
+      "dangerWithinKm": 20
+    },
+    {
+      "id": "IMBL-NORTH-BAY-BENGAL",
+      "name": "International Maritime Boundary Line (IMBL) — Northern Bay of Bengal / Bangladesh",
+      "points": [
+        { "lat": 21.55, "lon": 89.0 },
+        { "lat": 20.5, "lon": 89.2 },
+        { "lat": 19.0, "lon": 89.5 }
+      ],
+      "dangerWithinKm": 18
+    }
+  ],
+  "protectedAreas": [
+    {
+      "id": "MPA-GULF-MANNAR",
+      "name": "Gulf of Mannar Marine National Park & Biosphere Reserve",
+      "alertLevel": "warning",
+      "polygon": [
+        { "lat": 9.3, "lon": 78.0 },
+        { "lat": 9.3, "lon": 79.2 },
+        { "lat": 8.5, "lon": 79.2 },
+        { "lat": 8.5, "lon": 78.0 }
+      ],
+      "message": "Inside/near the Gulf of Mannar ecologically sensitive MPA. Mechanized fishing is restricted — check local advisories."
+    },
+    {
+      "id": "MPA-VIZAG-COASTAL",
+      "name": "Visakhapatnam Coastal Sensitive Zone",
+      "alertLevel": "info",
+      "polygon": [
+        { "lat": 17.9, "lon": 83.1 },
+        { "lat": 17.9, "lon": 83.5 },
+        { "lat": 17.5, "lon": 83.5 },
+        { "lat": 17.5, "lon": 83.1 }
+      ],
+      "message": "Inside the Visakhapatnam coastal sensitive zone. Follow local harbour & port traffic advisories."
+    },
+    {
+      "id": "MPA-MALVAN",
+      "name": "Malvan Marine Sanctuary (West Coast)",
+      "alertLevel": "warning",
+      "polygon": [
+        { "lat": 16.5, "lon": 73.3 },
+        { "lat": 16.5, "lon": 73.8 },
+        { "lat": 16.0, "lon": 73.8 },
+        { "lat": 16.0, "lon": 73.3 }
+      ],
+      "message": "Near Malvan Marine Sanctuary. Fishing is restricted in the core zone."
+    },
+    {
+      "id": "MPA-GAHIRMATHA",
+      "name": "Gahirmatha Marine Sanctuary (Odisha Olive Ridley Nesting Zone)",
+      "alertLevel": "danger",
+      "polygon": [
+        { "lat": 20.85, "lon": 86.85 },
+        { "lat": 20.85, "lon": 87.25 },
+        { "lat": 20.45, "lon": 87.25 },
+        { "lat": 20.45, "lon": 86.85 }
+      ],
+      "message": "Gahirmatha Marine Sanctuary: strict year-round / seasonal Olive Ridley turtle no-trawling buffer."
+    },
+    {
+      "id": "MPA-CORINGA",
+      "name": "Coringa Wildlife & Mangrove Sanctuary (Kakinada)",
+      "alertLevel": "warning",
+      "polygon": [
+        { "lat": 16.92, "lon": 82.22 },
+        { "lat": 16.92, "lon": 82.40 },
+        { "lat": 16.70, "lon": 82.40 },
+        { "lat": 16.70, "lon": 82.22 }
+      ],
+      "message": "Near Coringa mangrove estuary protected zone. Follow Andhra Pradesh Fisheries Dept buffer rules."
+    },
+    {
+      "id": "MPA-WANDOOR",
+      "name": "Mahatma Gandhi Marine National Park (Wandoor, Andaman)",
+      "alertLevel": "danger",
+      "polygon": [
+        { "lat": 11.62, "lon": 92.50 },
+        { "lat": 11.62, "lon": 92.66 },
+        { "lat": 11.44, "lon": 92.66 },
+        { "lat": 11.44, "lon": 92.50 }
+      ],
+      "message": "Mahatma Gandhi Marine National Park core conservation zone — commercial fishing prohibited."
+    }
+  ]
+}
