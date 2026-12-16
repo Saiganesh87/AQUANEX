@@ -136,6 +136,25 @@ function App() {
     loadSummary(currentRegion);
   }, [currentRegion.lat, currentRegion.lon, currentRegion.name]);
 
+  // Auto-retry health check while backend is offline (handles free-tier cold starts)
+  useEffect(() => {
+    if (backendUp !== false) return;
+    let cancelled = false;
+    const retryTimer = setInterval(() => {
+      fetch(`${API_BASE}/health`)
+        .then((r) => {
+          if (cancelled || !r.ok) return;
+          setBackendUp(true);
+          loadSummary(currentRegion);
+        })
+        .catch(() => {});
+    }, 10_000);
+    return () => {
+      cancelled = true;
+      clearInterval(retryTimer);
+    };
+  }, [backendUp, currentRegion]);
+
   // Proactive Alerts Polling
   useEffect(() => {
     const interval = setInterval(async () => {
@@ -349,7 +368,19 @@ function App() {
 
       {backendUp === false && (
         <div className="offline-banner" role="alert">
-          <span>⚠️ Backend is offline. Start it via <code>cd backend && npm run dev</code>.</span>
+          {import.meta.env.PROD ? (
+            API_BASE === "http://localhost:3000" ? (
+              <span>
+                ⚠️ Backend URL is not configured (<code>VITE_API_BASE</code> is unset). Set <code>VITE_API_BASE</code> to your deployed backend URL and rebuild.
+              </span>
+            ) : (
+              <span>
+                ⚠️ Backend is unreachable at <code>{API_BASE || window.location.origin}</code>. If hosted on a free tier, it may be waking up — retrying automatically…
+              </span>
+            )
+          ) : (
+            <span>⚠️ Backend is offline. Start it via <code>cd backend && npm run dev</code>.</span>
+          )}
         </div>
       )}
 

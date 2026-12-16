@@ -40,19 +40,31 @@ services:
     dockerfilePath: ./ml-service/Dockerfile
     dockerContext: ./ml-service
     healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 8001
 
   - type: web
     name: aquanex-frontend
     runtime: static
     rootDir: ./frontend
-    buildCommand: npm ci && npm run build
+    buildCommand: >-
+      npm ci &&
+      if [ -z "${VITE_API_BASE:-}" ] && [ -n "${BACKEND_HOST:-}" ]; then
+        case "$BACKEND_HOST" in
+          http*) export VITE_API_BASE="$BACKEND_HOST" ;;
+          *.*) export VITE_API_BASE="https://$BACKEND_HOST" ;;
+          *) export VITE_API_BASE="https://${BACKEND_HOST}.onrender.com" ;;
+        esac;
+      fi &&
+      npm run build
     staticPublishPath: ./dist
     routes:
       - type: rewrite
         source: /*
         destination: /index.html
     envVars:
-      - key: VITE_API_BASE
+      - key: BACKEND_HOST
         fromService:
           type: web
           name: aquanex-backend

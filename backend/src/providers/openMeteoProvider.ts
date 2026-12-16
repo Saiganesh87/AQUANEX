@@ -37,7 +37,7 @@ export async function fetchOpenMeteoWeather(lat: number, lon: number): Promise<W
     `&timezone=Asia%2FKolkata&forecast_days=7`;
 
   try {
-    const body = await fetchJsonWithRetry<any>("open-meteo-forecast", url, { timeoutMs: 8000, retries: 1 });
+    const body = await fetchJsonWithRetry<any>("open-meteo-forecast", url, { timeoutMs: 4500, retries: 0 });
     const c = body.current ?? {};
     const h = body.hourly ?? {};
     const d = body.daily ?? {};
@@ -108,7 +108,7 @@ export async function fetchOpenMeteoMarine(lat: number, lon: number): Promise<Pa
     `&timezone=Asia%2FKolkata&forecast_days=7`;
 
   try {
-    const body = await fetchJsonWithRetry<any>("open-meteo-marine", url, { timeoutMs: 8000, retries: 1 });
+    const body = await fetchJsonWithRetry<any>("open-meteo-marine", url, { timeoutMs: 4500, retries: 0 });
     const c = body.current ?? {};
     const h = body.hourly ?? {};
 
@@ -167,7 +167,7 @@ export async function fetchOpenMeteoRainfall(lat: number, lon: number): Promise<
   let archiveRes: any = null;
 
   try {
-    forecastRes = await fetchJsonWithRetry<any>("open-meteo-forecast-rain", forecastUrl, { timeoutMs: 8000, retries: 1 });
+    forecastRes = await fetchJsonWithRetry<any>("open-meteo-forecast-rain", forecastUrl, { timeoutMs: 4500, retries: 0 });
     provenance.push({
       provider: "Open-Meteo",
       dataset: "Hourly & Daily Precipitation Forecast",
@@ -182,7 +182,7 @@ export async function fetchOpenMeteoRainfall(lat: number, lon: number): Promise<
   }
 
   try {
-    archiveRes = await fetchJsonWithRetry<any>("open-meteo-era5-rain", archiveUrl, { timeoutMs: 8000, retries: 0 });
+    archiveRes = await fetchJsonWithRetry<any>("open-meteo-era5-rain", archiveUrl, { timeoutMs: 4500, retries: 0 });
     provenance.push({
       provider: "Copernicus ERA5 (via Open-Meteo Archive)",
       dataset: "Observed/Reanalysis Historical Precipitation",
@@ -275,7 +275,7 @@ export async function fetchHistoricalOceanClimate(lat: number, lon: number, days
     `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}` +
     `&start_date=${start}&end_date=${end}&daily=temperature_2m_mean,wind_speed_10m_max,precipitation_sum&timezone=Asia%2FKolkata`;
   try {
-    const body = await fetchJsonWithRetry<any>("open-meteo-historical", url, { timeoutMs: 8000, retries: 0 });
+    const body = await fetchJsonWithRetry<any>("open-meteo-historical", url, { timeoutMs: 4500, retries: 0 });
     const d = body.daily ?? {};
     return {
       dates: Array.isArray(d.time) ? d.time : [],

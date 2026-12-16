@@ -75,7 +75,7 @@ export async function fetchCycloneAndOfficialWarnings(
   // 1. Live GDACS Tropical Cyclone feed (official multi-agency feed)
   const gdacsUrl = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&alertlevel=Green;Orange;Red";
   try {
-    const res = await fetchJsonWithRetry<any>("gdacs-cyclone", gdacsUrl, { timeoutMs: 7000, retries: 0 });
+    const res = await fetchJsonWithRetry<any>("gdacs-cyclone", gdacsUrl, { timeoutMs: 4000, retries: 0 });
     const features = Array.isArray(res?.features) ? res.features : [];
     for (const f of features) {
       const coords = f?.geometry?.coordinates;

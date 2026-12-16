@@ -26,7 +26,7 @@ export async function fetchNoaaCoastWatch(lat: number, lon: number): Promise<Noa
   // 1. NOAA CoastWatch JPL MUR SST (0.01 deg resolution)
   const sstUrl = `https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41.json?analysed_sst[(last)][(${latFixed}):1:(${latFixed})][(${lonFixed}):1:(${lonFixed})]`;
   try {
-    const res = await fetchJsonWithRetry<any>("noaa-erddap-sst", sstUrl, { timeoutMs: 6500, retries: 0 });
+    const res = await fetchJsonWithRetry<any>("noaa-erddap-sst", sstUrl, { timeoutMs: 4000, retries: 0 });
     const row = res?.table?.rows?.[0];
     if (Array.isArray(row) && row.length >= 4) {
       sstTimestamp = typeof row[0] === "string" ? row[0] : undefined;
@@ -53,7 +53,7 @@ export async function fetchNoaaCoastWatch(lat: number, lon: number): Promise<Noa
   // 2. NOAA CoastWatch MODIS Aqua Chlorophyll-a (8-day composite)
   const chlUrl = `https://coastwatch.pfeg.noaa.gov/erddap/griddap/erdMH1chla8day.json?chlorophyll[(last)][(${latFixed}):1:(${latFixed})][(${lonFixed}):1:(${lonFixed})]`;
   try {
-    const res = await fetchJsonWithRetry<any>("noaa-erddap-chl", chlUrl, { timeoutMs: 6500, retries: 0 });
+    const res = await fetchJsonWithRetry<any>("noaa-erddap-chl", chlUrl, { timeoutMs: 4000, retries: 0 });
     const row = res?.table?.rows?.[0];
     if (Array.isArray(row) && row.length >= 4) {
       chlorophyllTimestamp = typeof row[0] === "string" ? row[0] : undefined;

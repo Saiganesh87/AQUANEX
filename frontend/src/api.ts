@@ -106,14 +106,17 @@ export interface QueryState {
 }
 
 const rawApiBase = import.meta.env.VITE_API_BASE;
+const trimmedApiBase = typeof rawApiBase === "string" ? rawApiBase.trim().replace(/\/+$/, "") : undefined;
 export const API_BASE =
-  rawApiBase === undefined
+  trimmedApiBase === undefined
     ? "http://localhost:3000"
-    : rawApiBase === ""
+    : trimmedApiBase === ""
       ? ""
-      : /^https?:\/\//i.test(rawApiBase)
-        ? rawApiBase
-        : `https://${rawApiBase}`;
+      : /^https?:\/\//i.test(trimmedApiBase)
+        ? trimmedApiBase
+        : !trimmedApiBase.includes(".") && !trimmedApiBase.startsWith("localhost")
+          ? `https://${trimmedApiBase}.onrender.com`
+          : `https://${trimmedApiBase}`;
 
 export interface StreamMeta {
   intents: string[];

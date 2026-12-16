@@ -25,24 +25,39 @@ import { fetchCycloneAndOfficialWarnings, loadCachedImdBulletin } from "./provid
 import { getCopernicusMarineStatus, getNasaEarthdataStatus } from "./providers/copernicusAndNasaAdapters.ts";
 import { getAllProviderHealth } from "./providers/httpClient.ts";
 import { getConfiguredProviders, getLlmMetrics, generateWithLlm } from "./llm/provider.ts";
-import { getCacheStats } from "./db/cache.ts";
+import { cacheGet, cacheSet, getCacheStats } from "./db/cache.ts";
 import { getInfraStatus, initInfrastructure } from "./db/client.ts";
 import { getAlertHistory, getIngestionStats, recordAlertsWithDeduplication, startBackgroundIngestionWorker } from "./workers/ingestionWorker.ts";
 import { authAndRoleMiddleware, detectPromptInjection, getRequestMetrics, observabilityAndSecurityHeaders, rateLimitMiddleware } from "./middleware/security.ts";
 import type { PersonaMode } from "./types.ts";
 
 const PORT = parseInt(process.env.PORT || "3000", 10);
-const RAW_FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "http://localhost:5173";
-const FRONTEND_ORIGIN = /^https?:\/\//i.test(RAW_FRONTEND_ORIGIN)
-  ? RAW_FRONTEND_ORIGIN
-  : `https://${RAW_FRONTEND_ORIGIN}`;
+
+function parseAllowedOrigins(rawOriginEnv?: string): string[] {
+  const origins = new Set<string>(["http://localhost:5173", "http://127.0.0.1:5173"]);
+  for (const part of (rawOriginEnv || "").split(",")) {
+    const cleaned = part.trim().replace(/\/+$/, "");
+    if (!cleaned) continue;
+    if (/^https?:\/\//i.test(cleaned)) {
+      origins.add(cleaned);
+    } else {
+      origins.add(`https://${cleaned}`);
+      if (!cleaned.includes(".") && !cleaned.startsWith("localhost")) {
+        origins.add(`https://${cleaned}.onrender.com`);
+      }
+    }
+  }
+  return [...origins];
+}
+
+const ALLOWED_ORIGINS = parseAllowedOrigins(process.env.FRONTEND_ORIGIN);
 
 const app = new Hono<{ Variables: { personaMode: PersonaMode } }>();
 
 app.use(
   "*",
   cors({
-    origin: [FRONTEND_ORIGIN, "http://localhost:5173", "http://127.0.0.1:5173"],
+    origin: ALLOWED_ORIGINS,
     allowMethods: ["GET", "POST", "OPTIONS"],
     allowHeaders: ["Content-Type", "X-API-Key", "Authorization", "X-Aquanex-Role", "X-Request-Id"],
   }),
@@ -293,10 +308,16 @@ app.get("/api/dashboard/summary", async (c) => {
   const loc = parseLatLonQuery(c);
   if (!loc) return c.json({ error: "Invalid lat/lon query params" }, 400);
 
+  const cacheKey = `dash:${loc.lat.toFixed(2)}:${loc.lon.toFixed(2)}`;
   try {
-    const report = await evaluateFishingPlan({ origin: loc });
-    const historical = await fetchHistoricalOceanClimate(loc.lat, loc.lon, 30);
-    return c.json({
+    const cached = await cacheGet<Record<string, unknown>>(cacheKey);
+    if (cached) return c.json({ ...cached, region: loc });
+
+    const [report, historical] = await Promise.all([
+      evaluateFishingPlan({ origin: loc }),
+      fetchHistoricalOceanClimate(loc.lat, loc.lon, 30),
+    ]);
+    const payload = {
       region: loc,
       evaluatedAt: report.evaluatedAt,
       weather: report.weather,
@@ -309,7 +330,9 @@ app.get("/api/dashboard/summary", async (c) => {
       route: report.route,
       historical,
       provenance: report.provenance,
-    });
+    };
+    await cacheSet(cacheKey, payload, 180);
+    return c.json(payload);
   } catch (err) {
     console.error("[server] /api/dashboard/summary error:", err);
     return c.json({ error: "Failed to compile marine dashboard summary" }, 500);
