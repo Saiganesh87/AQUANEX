@@ -135,25 +135,3 @@ npm run build
 
 ---
 
-## Deployment
-
-### Option A: Docker Compose (Full Stack)
-Copy [`.env.example`](.env.example) to `.env`, set any API keys or database passwords, and run:
-```bash
-docker-compose up -d --build
-```
-This launches PostgreSQL 16 (with PostGIS + `pgvector` and automatic migrations from `db/migrations/`), Redis 7, the Python FastAPI ML service (`8001`), the Node.js backend (`3000`), and the Nginx-served React frontend (`5173` with SSE reverse proxying).
-
-### Option B: Cloud Deployment (GitHub + Render Blueprint)
-The repository includes [`render.yaml`](render.yaml) to deploy `aquanex-backend`, `aquanex-ml`, `aquanex-frontend`, and `aquanex-redis` directly from GitHub via Render **New + → Blueprint**.
-
----
-
-## Documentation & Honest Scope
-
-- [Data Sources & Provenance Registry](docs/DATA_SOURCES.md)
-- [Engineering Limitations & Disclaimers](docs/LIMITATIONS.md)
-- [Deployment, Monitoring, Backup & Recovery](docs/DEPLOYMENT_AND_MONITORING.md)
-
-> [!IMPORTANT]
-> AQUANEX is an evidence-grounded decision-support platform. It does **not** guarantee safety at sea, replace official IMD/INCOIS/Coast Guard warnings, or provide legally certified navigational charts or routes.
